@@ -1,322 +1,278 @@
-# FreshMart | Retail Predictive Analytics
 
-**Python | R | Microsoft Excel | Statistical Analysis | Predictive Analytics**
+# FreshMart | Retail Predictive Analytics
 
 ## Project Overview
 
-This academic group project was completed during Semester 1 of the Applied Data Analytics & Visualization graduate certificate program at Sheridan College.
+An academic project completed during Semester 1 of the Applied Data Analytics & Visualization graduate certificate program at Sheridan College.
 
-The project applies statistical analysis, predictive analytics, revenue forecasting, and hypothesis testing to a fictional Ontario grocery chain, FreshMart, to support data-driven business decision-making.
+This project applies statistical analysis, predictive analytics, revenue forecasting, and hypothesis testing to a fictional Ontario grocery chain to support data-driven business decision-making.
 
-The analysis combines three analytical tools — Excel, Python, and R — to evaluate customer behaviour, historical revenue performance, and the effectiveness of a new loyalty checkout system.
+Although originally assigned as a group project, all analytical work, programming, statistical calculations, visualizations, business interpretations, and report preparation were completed independently by me.
+
+## Tools & Technologies
+
+- Python
+- R
+- Microsoft Excel
+- Jupyter Notebook
+- Pandas
+- NumPy
+- Matplotlib
+- SciPy
 
 ## Business Objectives
 
 - Analyze historical retail revenue trends.
-- Forecast future monthly revenue using linear regression.
-- Evaluate customer spending and purchasing behaviour.
+- Forecast future monthly revenue.
+- Identify customer spending and purchasing patterns.
+- Estimate demand for premium products.
 - Analyze customer complaint frequency.
-- Evaluate the effectiveness of a new loyalty checkout system through A/B testing.
+- Evaluate the effectiveness of a new loyalty checkout system.
 - Estimate the potential financial impact of business decisions.
-- Develop data-driven recommendations for management.
-
-## Tools & Technologies
-
-| Tool | Application |
-|---|---|
-| Microsoft Excel | Probability distributions and statistical calculations |
-| Python | Revenue forecasting, statistical analysis, and visualization |
-| R | A/B testing and statistical hypothesis testing |
-| Jupyter Notebook | Python development and analytical reporting |
-| Pandas | Data manipulation and analysis |
-| NumPy | Numerical calculations |
-| Matplotlib | Data visualization |
-| SciPy | Linear regression and statistical analysis |
+- Provide data-driven recommendations to management.
 
 ## Key Findings
 
 | Metric | Result |
-|---|---:|
-| Historical revenue data | 24 months |
-| Regression model R-squared | 0.926 |
-| Estimated monthly revenue trend | +$5,260 |
-| A/B testing sample size | 2,400 customers |
-| Original checkout conversion rate | 14% |
-| New checkout conversion rate | 18% |
-| Absolute conversion improvement | 4 percentage points |
-| Relative conversion improvement | 28.6% |
-| A/B test p-value | 0.0075 |
-| Additional sign-ups per 10,000 visitors | 400 |
-| Projected annual revenue uplift per 10,000 visitors | $18,000 |
+|---|---|
+| Historical Revenue Analyzed | January 2023 – December 2024 |
+| Monthly Revenue Growth | Approximately $5,260 per month |
+| Regression R² | 0.926 |
+| Forecasted March 2025 Revenue | $462,100 |
+| Customers Spending Between $50 and $80 | 70.5% (model estimate) |
+| Old Checkout Conversion Rate | 14% |
+| New Checkout Conversion Rate | 18% |
+| Absolute Conversion Lift | 4 percentage points |
+| Relative Conversion Lift | 28.6% |
+| A/B Test Sample Size | 2,400 visitors |
+| A/B Test P-value | 0.0075 |
+| Additional Loyalty Sign-ups | 400 per 10,000 visitors |
+| Projected Annual Revenue Uplift | $18,000 per 10,000 visitors |
 
----
+## Part A: Probability Distributions — Microsoft Excel
 
-## Part A — Probability Distributions (Excel)
-
-Microsoft Excel was used to apply normal, binomial, and Poisson probability distributions to different retail business scenarios.
+Probability distributions were applied to analyze customer spending, premium-item purchases, and customer complaints.
 
 ### A1. Normal Distribution — Customer Basket Value
 
-Customer spending was analyzed using a normal distribution with a mean basket value of $62 and a standard deviation of $14.
+- Mean basket value: $62
+- Standard deviation: $14
+- Probability of spending below $50: 19.6%
+- Probability of spending above $80: 9.9%
+- Probability of spending between $50 and $80: 70.5%
+- 90th percentile basket value: $79.94
 
-**Key findings:**
+**Business Insight:** Promotions, product bundles, and pricing strategies can be designed around the $50–$80 spending range, where most customer transactions are expected to fall.
 
-- 19.6% of customers spend less than $50.
-- 9.9% of customers spend more than $80.
-- 70.5% of customers spend between $50 and $80.
-- The 90th percentile basket value is approximately $79.94.
-
-![Normal Distribution](images/A1_normal.png)
-
-**Business application:** Understanding customer spending patterns can support customer segmentation, promotional strategies, and revenue planning.
+![Normal Distribution Analysis](images/A1_normal.png)
 
 ### A2. Binomial Distribution — Premium Item Purchases
 
-A binomial distribution was applied to a scenario involving 50 customers per hour, each with a 22% probability of purchasing at least one premium item.
+- Customers per hour: 50
+- Probability of purchasing a premium item: 22%
+- Expected premium-item buyers per hour: 11
+- Standard deviation: 2.93
+- Probability of at least 15 premium-item buyers: 11.8%
 
-**Key findings:**
+**Business Insight:** Premium-product inventory can be planned using expected demand and the probability of higher-than-average purchasing activity.
 
-- Expected number of premium-item customers: 11.
-- Standard deviation: 2.93.
-- Probability of at least 15 customers purchasing premium items: 11.8%.
-
-![Binomial Distribution](images/A2_Binomial.png)
-
-**Business application:** Estimating premium product demand can support inventory planning, merchandising, and promotional decisions.
+![Binomial Distribution Analysis](images/A2_Binomial.png)
 
 ### A3. Poisson Distribution — Customer Complaints
 
-A Poisson distribution was used to analyze customer complaint frequency, based on an average of eight complaints per week.
+- Average weekly complaints: 8
+- Probability of exactly 8 weekly complaints: 14.0%
+- Probability of 12 or more weekly complaints: 11.2%
+- Expected daily complaints: 1.14
 
-**Key findings:**
+**Business Insight:** Complaint frequency can be monitored against expected levels to identify potential operational and customer service issues.
 
-- Probability of exactly eight weekly complaints: 14.0%.
-- Probability of at least 12 weekly complaints: 11.2%.
-- Expected daily complaint frequency: approximately 1.14.
+![Poisson Distribution Analysis](images/A3_Poisson.png)
 
-![Poisson Distribution](images/A3_Poisson.png)
+## Part B: Revenue Forecasting & Statistical Analysis — Python
 
-**Business application:** Understanding complaint frequency can support customer service staffing and operational resource allocation.
+Historical monthly revenue data covering 24 months was analyzed using Python to identify trends, estimate future revenue, and quantify statistical uncertainty.
 
----
+### B1. Time Series Analysis
 
-## Part B — Predictive Analytics & Revenue Forecasting (Python)
+- Analyzed monthly revenue from January 2023 to December 2024.
+- Applied a 3-month moving average to smooth short-term fluctuations.
+- Identified a strong upward revenue trend.
+- Identified potential year-end seasonal peaks.
+- Visualized historical revenue using Matplotlib.
 
-Python was used to analyze 24 months of historical revenue data covering January 2023 through December 2024.
+Monthly revenue increased from approximately $325,000 in January 2023 to $472,000 in December 2024.
 
-The analysis included time-series visualization, moving averages, linear regression, revenue forecasting, and confidence interval estimation.
-
-### B1. Historical Revenue Trends & Moving Average
-
-A three-month moving average was calculated to smooth short-term revenue fluctuations and identify underlying revenue trends.
-
-![Historical Revenue Trends](images/B1_revenue_MA.png)
-
-The visualization demonstrates an overall upward revenue trend, with fluctuations in monthly performance.
+![Monthly Revenue and Moving Average](images/B1_revenue_MA.png)
 
 ### B2. Linear Regression & Revenue Forecasting
 
-A linear regression model was developed to estimate future monthly revenue based on historical performance.
+A linear regression model was developed to forecast future monthly revenue.
 
-![Revenue Forecasting](images/B2_trend_forecast.png)
+**Forecasting Equation:**
 
-#### Regression Model Results
+```
+Predicted Revenue ($000) = 319.99 + 5.26 × Month
+```
 
-| Metric | Result |
+| Model Metric | Result |
 |---|---:|
 | Slope | 5.26 |
 | Intercept | 319.99 |
-| R-squared | 0.926 |
-| Estimated monthly revenue trend | +$5,260 |
+| R² | 0.926 |
+| Estimated Monthly Revenue Growth | $5,260 |
 
-**Forecasting equation:**
-
-```text
-y = 319.99 + 5.26 × t
-```
-
-Where:
-
-- y represents estimated monthly revenue in thousands of dollars.
-- t represents the month number.
-
-The R-squared value of 0.926 indicates that approximately 92.6% of the variation in historical monthly revenue is explained by the fitted linear trend.
+The regression model explains approximately 92.6% of the historical variation in monthly revenue.
 
 #### Revenue Forecast
 
-| Forecast Period | Projected Revenue |
+| Forecast Period | Predicted Revenue |
 |---|---:|
 | January 2025 | $451,600 |
 | February 2025 | $456,900 |
 | March 2025 | $462,100 |
 
-![Regression Results](images/B2_results.png)
+![Regression Model Results](images/B2_results.png)
 
-**Business application:** Revenue forecasting can support budgeting, financial planning, inventory management, and operational decision-making.
+![Revenue Trend and Forecast](images/B2_trend_forecast.png)
 
-### B3. Confidence Interval Analysis
+**Business Insight:** Revenue forecasts can support budgeting, inventory planning, staffing, and resource allocation.
 
-An approximate 95% confidence interval was calculated using the most recent 12 months of revenue data.
+### B3. Confidence Interval & Sample Size Estimation
+
+Statistical analysis was performed on the most recent 12 months of revenue data.
 
 | Statistical Measure | Result |
 |---|---:|
-| Sample size | 12 months |
-| Sample mean | $413,800 |
-| Sample standard deviation | $27,700 |
-| Standard error | $7,980 |
-| Lower confidence limit | $398,100 |
-| Upper confidence limit | $429,400 |
-| Required sample size for a $5,000 margin of error | 118 months |
+| Sample Mean | $413,800 |
+| Sample Standard Deviation | $27,700 |
+| Standard Error | $7,980 |
+| Approximate 95% Confidence Interval — Lower Bound | $398,100 |
+| Approximate 95% Confidence Interval — Upper Bound | $429,400 |
+| Estimated Required Sample Size for a $5,000 Margin of Error | 118 months |
 
-![Confidence Interval Analysis](images/B3_results.png)
+The original analysis used a normal approximation to estimate the confidence interval and required sample size.
 
-The confidence interval provides an estimate of the underlying mean monthly revenue under the assumptions of the statistical method used.
+![Confidence Interval Results](images/B3_results.png)
 
-**Business application:** Confidence intervals help communicate uncertainty and support more informed financial planning.
+## Part C: A/B Testing & Hypothesis Testing — R
 
----
-
-## Part C — A/B Testing & Hypothesis Testing (R)
-
-R was used to evaluate whether a new loyalty checkout system improved customer sign-up rates compared with the original checkout system.
-
-The analysis included 2,400 customer observations divided equally between two groups.
+A four-week A/B test was analyzed to determine whether a new checkout system improved customer loyalty sign-up rates.
 
 ### C1. Conversion Rate Analysis
 
-| Metric | Group A — Original | Group B — New |
+| Metric | Group A — Old Checkout | Group B — New Checkout |
 |---|---:|---:|
-| Number of visitors | 1,200 | 1,200 |
-| Loyalty sign-ups | 168 | 216 |
-| Conversion rate | 14% | 18% |
+| Visitors | 1,200 | 1,200 |
+| Loyalty Sign-ups | 168 | 216 |
+| Conversion Rate | 14% | 18% |
 
-**Conversion improvement:**
-
-- Absolute improvement: 4 percentage points.
-- Relative improvement: 28.6%.
-- Estimated additional sign-ups per 10,000 visitors: 400.
+- Absolute conversion lift: 4 percentage points
+- Relative conversion lift: 28.6%
+- Estimated additional sign-ups per 10,000 visitors: 400
 
 ![Conversion Rate Analysis](images/C1_results.png)
 
-### C2. Statistical Hypothesis Testing
+### C2. Two-Proportion Z-Test
 
-A two-proportion z-test was conducted to determine whether the difference in conversion rates was statistically significant.
+A two-tailed, two-proportion Z-test was performed to determine whether the difference in conversion rates was statistically significant.
 
 **Hypotheses:**
 
-- H0: There is no difference between the two checkout conversion rates.
-- H1: There is a difference between the two checkout conversion rates.
+- H₀: There is no difference between the conversion rates of the two checkout systems.
+- H₁: There is a difference between the conversion rates of the two checkout systems.
 
 | Statistical Measure | Result |
 |---|---:|
-| Significance level | 0.05 |
-| Pooled proportion | 0.16 |
-| Standard error | 0.01497 |
+| Total Sample Size | 2,400 |
+| Pooled Proportion | 0.16 |
+| Standard Error | 0.01497 |
 | Z-statistic | 2.673 |
-| Two-tailed p-value | 0.0075 |
-| Statistical decision | Reject H0 |
+| P-value | 0.0075 |
+| Significance Level | 0.05 |
+| Decision | Reject the Null Hypothesis |
 
-![Hypothesis Testing](images/C2_ztest.png)
+The results provide statistically significant evidence that the new checkout system achieved a higher loyalty sign-up rate.
 
-Since the p-value is below the 5% significance level, the difference in loyalty sign-up rates is statistically significant under the assumptions of the test.
+![Hypothesis Testing Results](images/C2_ztest.png)
 
-The new checkout system demonstrated a higher conversion rate than the original checkout system.
+### C3. Projected Business & Financial Impact
 
-### C3. Projected Revenue Impact
+Based on the observed conversion rate improvement:
 
-The financial impact of the improved conversion rate was estimated using the assumption that loyalty program members spend an additional $45 annually.
+- Additional loyalty sign-ups per 10,000 visitors: 400
+- Assumed additional annual spending per loyalty member: $45
+- Projected annual revenue uplift per 10,000 visitors: $18,000
 
-| Metric | Result |
-|---|---:|
-| Additional sign-ups per 10,000 visitors | 400 |
-| Additional annual spending per loyalty member | $45 |
-| Projected annual revenue uplift | $18,000 |
-
-**Revenue uplift calculation:**
-
-```text
-400 × $45 = $18,000
+```
+Projected Revenue Uplift = 400 × $45
+                         = $18,000
 ```
 
-![Revenue Uplift Calculation](images/C3_uplift.png)
+This represents a projected revenue opportunity rather than realized revenue or net profit.
 
-### A/B Testing Summary
+![Projected Revenue Uplift](images/C3_uplift.png)
 
-![AB Testing Summary](images/C_summary.png)
+### A/B Test Summary
 
-**Business application:** A/B testing enables organizations to evaluate the effectiveness of business changes using statistical evidence rather than assumptions alone.
-
----
+![A/B Testing Summary](images/C_summary.png)
 
 ## Business Recommendations
 
 Based on the analytical findings, the following recommendations were developed:
 
-### Revenue Planning
+### Marketing & Promotions
 
-- Use historical revenue trends to support budgeting and financial planning.
-- Monitor actual revenue against forecasted values.
-- Update forecasting models as additional data becomes available.
+- Target promotions toward customers within the $50–$80 spending range.
+- Develop product bundles to encourage higher basket values.
+- Monitor customer purchasing behavior to improve promotional strategies.
 
-### Inventory & Customer Behaviour
+### Inventory Management
 
-- Use probability distributions to estimate premium product demand.
-- Apply customer spending analysis to promotional strategies.
-- Incorporate demand estimates into inventory planning.
+- Maintain sufficient inventory of premium products based on expected demand.
+- Adjust inventory levels during periods of increased customer activity.
+- Monitor purchasing patterns to improve inventory planning.
 
-### Customer Service
+### Staffing & Resource Allocation
 
-- Use complaint frequency analysis to support staffing decisions.
-- Monitor customer complaint patterns and investigate unusual increases.
+- Allocate additional staffing during potential peak seasonal periods.
+- Use historical revenue trends and forecasts to support operational planning.
+- Monitor customer complaints to identify service-related issues.
 
-### Loyalty Checkout System
+### Checkout System Implementation
 
-- Implement the new loyalty checkout system gradually.
-- Monitor conversion rates following implementation.
-- Evaluate implementation and operational costs.
-- Assess whether the projected revenue uplift justifies the investment.
-- Expand implementation across stores if the results remain favourable.
+- Implement the new checkout system through a phased rollout.
+- Continuously monitor loyalty sign-up conversion rates.
+- Evaluate implementation and operating costs.
+- Conduct longer-term testing to confirm sustained improvements.
 
----
+## Limitations & Future Improvements
 
-## Project Limitations
+- The analysis uses a fictional retail business case and academic datasets.
+- The revenue forecasting model is based on only 24 months of historical data.
+- Linear regression does not explicitly account for seasonality.
+- A high R² indicates historical model fit, not guaranteed forecasting accuracy.
+- Future forecasting models should be evaluated using time-based validation and error metrics such as MAE, RMSE, and MAPE.
+- The confidence interval uses a normal approximation with a small sample. A t-based interval would generally be more appropriate if observations were independent.
+- Revenue trends and potential autocorrelation may affect confidence interval and sample size estimates.
+- The A/B test was conducted over four weeks, which may not capture long-term customer behavior.
+- Projected revenue uplift assumes stable conversion rates and additional annual spending of $45 per new loyalty member.
+- Implementation costs were not included in the projected revenue uplift.
 
-- The analysis is based on an educational business case study.
-- Revenue forecasting uses only 24 months of historical data.
-- The linear regression model does not explicitly model seasonality or external economic factors.
-- R-squared measures historical model fit rather than future forecasting accuracy.
-- The confidence interval uses a normal approximation with a relatively small sample.
-- Monthly revenue observations may exhibit time-series dependence.
-- Projected revenue uplift assumes the observed conversion improvement remains consistent and additional loyalty members spend $45 more annually.
-- Implementation costs are not deducted from the projected revenue uplift.
-
----
-
-## Project Files
-
-| File | Description |
-|---|---|
-| [FreshMart_Distributions.xlsx](FreshMart_Distributions.xlsx) | Excel probability distribution analysis |
-| [FreshMart_Forecasting.ipynb](FreshMart_Forecasting.ipynb) | Python revenue forecasting and visualization |
-| [FreshMart_ABTest.R](FreshMart_ABTest.R) | R statistical analysis and hypothesis testing |
-| [Group Report.pdf](Group%20Report.pdf) | Complete analytical project report |
-| [GW2_FreshMart_SalesData.csv](GW2_FreshMart_SalesData.csv) | Historical monthly revenue dataset |
-| [GW2_FreshMart_ABTest.csv](GW2_FreshMart_ABTest.csv) | Loyalty checkout A/B testing dataset |
-| [GW2_FreshMart_Data.xlsx](GW2_FreshMart_Data.xlsx) | Supporting statistical data |
-| [images/](images/) | Analytical visualizations and statistical results |
+Future improvements could include seasonal forecasting models, longer-term experimentation, additional data collection, and interactive business intelligence dashboards.
 
 ## Repository Structure
 
-```text
+```
 FreshMart-Predictive-Analytics/
 │
 ├── README.md
+├── FreshMart_ABTest.R
 ├── FreshMart_Distributions.xlsx
 ├── FreshMart_Forecasting.ipynb
-├── FreshMart_ABTest.R
-├── GW2_FreshMart_SalesData.csv
 ├── GW2_FreshMart_ABTest.csv
 ├── GW2_FreshMart_Data.xlsx
+├── GW2_FreshMart_SalesData.csv
 ├── Group Report.pdf
 │
 └── images/
@@ -333,70 +289,96 @@ FreshMart-Predictive-Analytics/
     └── C3_uplift.png
 ```
 
+## Project Files
+
+| File | Description |
+|---|---|
+| [Python Notebook](FreshMart_Forecasting.ipynb) | Time series analysis, linear regression, revenue forecasting, and confidence intervals |
+| [R Script](FreshMart_ABTest.R) | A/B testing, hypothesis testing, and revenue impact analysis |
+| [Excel Analysis](FreshMart_Distributions.xlsx) | Normal, binomial, and Poisson probability distributions |
+| [Sales Dataset](GW2_FreshMart_SalesData.csv) | Historical monthly revenue data |
+| [A/B Test Dataset](GW2_FreshMart_ABTest.csv) | Checkout system experiment data |
+| [Source Workbook](GW2_FreshMart_Data.xlsx) | Original project data workbook |
+| [Full Analytical Report](Group%20Report.pdf) | Detailed methodology, findings, interpretations, and business recommendations |
+
+## How to Run the Analysis
+
+### Python
+
+Install the required Python libraries:
+
+```bash
+pip install pandas numpy matplotlib scipy jupyter
+```
+
+Open `FreshMart_Forecasting.ipynb` in Jupyter Notebook and run the cells sequentially.
+
+Ensure the sales dataset is located in the same directory as the notebook.
+
+### R
+
+Open `FreshMart_ABTest.R` in RStudio or another R environment.
+
+Ensure the A/B test dataset is located in the working directory and run the script.
+
+### Microsoft Excel
+
+Open `FreshMart_Distributions.xlsx` to review the probability distribution calculations, statistical formulas, and results.
+
 ## Skills Demonstrated
 
-### Programming & Analytical Tools
-
-- Python
-- R
-- Microsoft Excel
-- Jupyter Notebook
-- Pandas
-- NumPy
-- Matplotlib
-- SciPy
-
-### Statistical & Predictive Analytics
-
-- Descriptive Statistics
-- Normal Distribution
-- Binomial Distribution
-- Poisson Distribution
-- Linear Regression
-- Time-Series Analysis
+- Data Analytics
+- Predictive Analytics
+- Business Analytics
+- Retail Analytics
+- Statistical Analysis
+- Probability Distributions
+- Time Series Analysis
 - Moving Averages
+- Linear Regression
 - Revenue Forecasting
-- Confidence Intervals
+- Confidence Interval Estimation
 - Sample Size Estimation
 - A/B Testing
 - Hypothesis Testing
-- Two-Proportion Z-Test
-- Statistical Significance Testing
-
-### Business Analytics
-
-- Customer Behaviour Analysis
-- Revenue Analysis
-- Conversion Rate Analysis
-- Financial Impact Estimation
 - Data Visualization
+- Business Impact Assessment
 - Analytical Reporting
-- Business Recommendations
 - Data-Driven Decision-Making
+
+## Individual Contributions
+
+I independently completed all components of this project, including:
+
+- Probability distribution analysis using Microsoft Excel.
+- Revenue analysis and forecasting using Python.
+- Statistical calculations and confidence interval estimation.
+- A/B testing and hypothesis testing using R.
+- Development of analytical visualizations.
+- Interpretation of statistical and business findings.
+- Financial impact assessment.
+- Preparation of the complete analytical report.
+- Development and documentation of this GitHub repository.
+
+## Academic Context
+
+- Institution: Sheridan College
+- Program: Applied Data Analytics & Visualization
+- Academic Level: Graduate Certificate
+- Semester: 1
+- Year: 2026
+- Project Type: Academic Retail Analytics Case Study
+
+## Author
+
+**Wasi Rahman**
+
+Applied Data Analytics & Visualization
+
+Sheridan College
+
+GitHub: [wasirahmanprojects](https://github.com/wasirahmanprojects)
 
 ---
 
-## Conclusion
-
-This project demonstrates how statistical analysis and predictive analytics can be applied to retail business challenges using multiple analytical tools.
-
-By combining Excel, Python, and R, the analysis identified historical revenue growth, generated future revenue forecasts, evaluated customer behaviour, and assessed the effectiveness of a new loyalty checkout system.
-
-The A/B test identified a statistically significant improvement in conversion rates, with a potential annual revenue uplift of $18,000 per 10,000 visitors.
-
-The project highlights the importance of combining technical analysis, statistical reasoning, business understanding, and effective communication to support informed decision-making.
-
-## Academic Information
-
-| Category | Details |
-|---|---|
-| Institution | Sheridan College |
-| Program | Applied Data Analytics & Visualization |
-| Course | Statistics and Predictive Analytics for Decision-Making |
-| Semester | Fall 2026 — Semester 1 |
-| Project Type | Academic Group Project |
-| Completion Date | December 2026 |
-
-## Disclaimer
-
-This project was completed for academic purposes using an educational business case study. All financial projections represent estimated business opportunities rather than actual realized revenue.
+This project is presented for educational and professional portfolio purposes. FreshMart is a fictional business case, and the findings represent academic analysis rather than actual commercial outcomes.
