@@ -7,7 +7,7 @@ An academic project completed during Semester 1 of the Applied Data Analytics & 
 
 This project applies statistical analysis, predictive analytics, revenue forecasting, and hypothesis testing to a fictional Ontario grocery chain to support data-driven business decision-making.
 
-Although originally assigned as a group project, all analytical work, programming, statistical calculations, visualizations, business interpretations, and report preparation were completed independently by me.
+This was assigned as a group project. I completed the analysis, code, visualizations and report.
 
 ## Tools & Technologies
 
@@ -348,7 +348,7 @@ Open `FreshMart_Distributions.xlsx` to review the probability distribution calcu
 
 ## Individual Contributions
 
-I independently completed all components of this project, including:
+My work on this project included:
 
 - Probability distribution analysis using Microsoft Excel.
 - Revenue analysis and forecasting using Python.
